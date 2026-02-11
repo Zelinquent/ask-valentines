@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #87CEEB;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+}
+
+.container {
+    background: #8B5A2B;
+    padding: 40px;
+    border: 6px solid #3e2f1c;
+    box-shadow: 0 0 0 6px #654321;
+    text-align: center;
+    image-rendering: pixelated;
+}
+
+h1 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+button {
+    font-family: 'Press Start 2P', cursive;
+    padding: 15px;
+    font-size: 12px;
+    margin: 10px;
+    border: 4px solid black;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#yesBtn {
+    background: #4CAF50;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #555;
+    color: white;
+}
+
+.pixel-flower {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+.pixel-flower::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background:
+        linear-gradient(red 0 0) 6px 0/8px 8px,
+        linear-gradient(red 0 0) 0 6px/8px 8px,
+        linear-gradient(red 0 0) 12px 6px/8px 8px,
+        linear-gradient(red 0 0) 6px 12px/8px 8px,
+        linear-gradient(yellow 0 0) 6px 6px/8px 8px;
+    background-repeat: no-repeat;
+}
+
+.pixel-flower::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: green;
+    left: 8px;
+    top: 20px;
+}
+
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
